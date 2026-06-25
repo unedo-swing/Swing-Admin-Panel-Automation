@@ -131,6 +131,27 @@ class TestMarketingPromoCode:
             p.toggle_booking_validity()
             p.fill_booking_validity_days(row["BOOKING_MIN_DAYS"])
 
+    # ── Shared loop runner ─────────────────────────────────────────────────────
+
+    def _run_create_promo_row(
+        self, row: dict,
+        pdf_report: PDFReportHelper,
+        login_page: LoginPage,
+        dashboard: DashboardPage,
+        sidemenu: SidemenuPage,
+        sidemenu_marketing: SideMenuMarketingPage,
+        promo_code_list_page: PromoCodeListPage,
+        create_promo_page: CreateAPromoCodePage,
+    ):
+        pdf_report.set_metadata(row["TC_ID"], row["TC_NAME"])
+        promo_code_list_page.click_create_new_promo_code()
+        create_promo_page.verify_header_title()
+        self._fill_create_form(create_promo_page, row)
+        create_promo_page.click_save()
+        promo_code_list_page.wait_until_loaded()
+        promo_code_list_page.search_promo_code(row["PROMO_CODE"])
+        promo_code_list_page.verify_row_by_code(row["PROMO_CODE"])
+
     # ── TC_ADM_012: Create general Driving Range promo code ───────────────────
     @pytest.mark.skip(reason="TC_ADM_012 - Create General Driving Range Promo Code")
     def test_create_promo_code(
@@ -250,3 +271,28 @@ class TestMarketingPromoCode:
         promo_code_list_page.wait_until_loaded()
         promo_code_list_page.search_promo_code(row["PROMO_CODE"])
         promo_code_list_page.verify_row_by_code(row["PROMO_CODE"])
+        
+    @pytest.mark.forOps
+    def test_create_promo_code(
+        self,
+        pdf_report: PDFReportHelper,
+        login_page: LoginPage,
+        dashboard: DashboardPage,
+        sidemenu: SidemenuPage,
+        sidemenu_marketing: SideMenuMarketingPage,
+        promo_code_list_page: PromoCodeListPage,
+        create_promo_page: CreateAPromoCodePage,
+    ):
+        rows = ExcelHelper(EXCEL_FILE).get_all_rows(SHEET)
+        self._login_and_navigate_to_promo_list(
+            login_page, dashboard, sidemenu, sidemenu_marketing, promo_code_list_page
+        )
+        for row in rows:
+            if row.get("ACTION") != "run":
+                continue
+            self._run_create_promo_row(
+                row, pdf_report,
+                login_page, dashboard, sidemenu, sidemenu_marketing,
+                promo_code_list_page, create_promo_page,
+            )
+            
