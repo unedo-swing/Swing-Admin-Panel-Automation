@@ -1,0 +1,7 @@
+reportPDF/
+__pycache__
+myenv/
+docs/
+.DS_Store
+network_logs/
+*.md
