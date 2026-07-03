@@ -150,7 +150,7 @@ class BasePage:
 
     def step(self, name: str, status: str = "PASS") -> str:
         print(f"  [STEP  ] {name}")
-        from helpers.pdf_report_helper import PDFReportHelper
+        from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
         path = self.screenshot(name)
         PDFReportHelper.get_instance().add_step(name, path, status)
         return path
