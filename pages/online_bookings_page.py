@@ -1,5 +1,5 @@
-from pages.base_page import BasePage
-from locators.online_bookings_locators import OnlineBookingsLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.online_bookings_locators import OnlineBookingsLocators
 
 
 class OnlineBookingsPage(BasePage):

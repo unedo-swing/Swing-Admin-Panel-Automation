@@ -1,5 +1,5 @@
-from pages.base_page import BasePage
-from locators.tournament_locators import TournamentLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.tournament_locators import TournamentLocators
 
 
 class TournamentPage(BasePage):

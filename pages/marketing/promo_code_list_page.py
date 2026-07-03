@@ -1,5 +1,5 @@
-from pages.base_page import BasePage
-from locators.marketing.promo_code_list_locators import PromoCodeListLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.marketing.promo_code_list_locators import PromoCodeListLocators
 
 
 class PromoCodeListPage(BasePage):

@@ -1,5 +1,5 @@
-from pages.base_page import BasePage
-from locators.sidemenu_locators import SidemenuLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.sidemenu_locators import SidemenuLocators
 
 
 class SidemenuPage(BasePage):

@@ -1,7 +1,7 @@
 import time
 
-from pages.base_page import BasePage
-from locators.swing_pass_locators import SwingPassLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.swing_pass_locators import SwingPassLocators
 
 
 class SwingPassPage(BasePage):

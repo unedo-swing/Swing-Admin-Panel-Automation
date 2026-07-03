@@ -1,7 +1,7 @@
-from helpers.excel_helper import ExcelHelper
-from helpers.pdf_report_helper import PDFReportHelper
-from config import EXCEL_FILE
-from pages.login_page import LoginPage
+from SWING_ADMIN_PANEL.helpers.excel_helper import ExcelHelper
+from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
+from SWING_ADMIN_PANEL.config import EXCEL_FILE
+from SWING_ADMIN_PANEL.pages.login_page import LoginPage
 
 SHEET = "LOGIN"
 

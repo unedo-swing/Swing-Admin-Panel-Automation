@@ -1,5 +1,5 @@
-from pages.base_page import BasePage
-from locators.dashboard_locators import DashboardLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.dashboard_locators import DashboardLocators
 
 
 class DashboardPage(BasePage):

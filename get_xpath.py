@@ -12,9 +12,12 @@ into the matching locators/ file.
 import sys
 import re
 import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from playwright.sync_api import sync_playwright
 
-from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD
+from SWING_ADMIN_PANEL.config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD
 
 SCRIPTS_DIR = os.path.join(os.path.dirname(__file__), "test_scripts")
 

@@ -3,7 +3,7 @@ import time
 
 from playwright.sync_api import Page, expect
 
-from config import SCREENSHOTS_DIR
+from SWING_ADMIN_PANEL.config import SCREENSHOTS_DIR
 
 TIMEOUT        = 5_000   # action timeout (click / fill / wait)
 VERIFY_TIMEOUT = 8_000   # assertion timeout (expect_visible / expect_text)

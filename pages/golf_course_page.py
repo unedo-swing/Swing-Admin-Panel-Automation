@@ -1,5 +1,5 @@
-from pages.base_page import BasePage
-from locators.golf_course_locators import GolfCourseLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.golf_course_locators import GolfCourseLocators
 
 
 class GolfCoursePage(BasePage):

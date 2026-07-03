@@ -1,11 +1,11 @@
 import pytest
-from helpers.excel_helper import ExcelHelper
-from helpers.pdf_report_helper import PDFReportHelper
-from config import EXCEL_FILE, ADMIN_EMAIL, ADMIN_PASSWORD
-from pages.login_page import LoginPage
-from pages.dashboard_page import DashboardPage
-from pages.sidemenu_page import SidemenuPage
-from pages.swing_pass_page import SwingPassPage
+from SWING_ADMIN_PANEL.helpers.excel_helper import ExcelHelper
+from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
+from SWING_ADMIN_PANEL.config import EXCEL_FILE, ADMIN_EMAIL, ADMIN_PASSWORD
+from SWING_ADMIN_PANEL.pages.login_page import LoginPage
+from SWING_ADMIN_PANEL.pages.dashboard_page import DashboardPage
+from SWING_ADMIN_PANEL.pages.sidemenu_page import SidemenuPage
+from SWING_ADMIN_PANEL.pages.swing_pass_page import SwingPassPage
 
 SHEET = "SWING_PASS"
 

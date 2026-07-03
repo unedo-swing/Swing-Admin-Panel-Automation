@@ -1,5 +1,5 @@
-from pages.base_page import BasePage
-from locators.marketing.create_a_promo_code_locators import CreateAPromoCodeLocators
+from SWING_ADMIN_PANEL.pages.base_page import BasePage
+from SWING_ADMIN_PANEL.locators.marketing.create_a_promo_code_locators import CreateAPromoCodeLocators
 import time
 
 

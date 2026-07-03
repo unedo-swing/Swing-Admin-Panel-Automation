@@ -1,12 +1,12 @@
-from helpers.excel_helper import ExcelHelper
-from helpers.pdf_report_helper import PDFReportHelper
-from config import EXCEL_FILE, ADMIN_EMAIL, ADMIN_PASSWORD
-from pages.login_page import LoginPage
-from pages.dashboard_page import DashboardPage
-from pages.sidemenu_page import SidemenuPage
-from pages.marketing.side_menu_marketing_page import SideMenuMarketingPage
-from pages.marketing.promo_code_list_page import PromoCodeListPage
-from pages.marketing.create_a_promo_code_page import CreateAPromoCodePage
+from SWING_ADMIN_PANEL.helpers.excel_helper import ExcelHelper
+from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
+from SWING_ADMIN_PANEL.config import EXCEL_FILE, ADMIN_EMAIL, ADMIN_PASSWORD
+from SWING_ADMIN_PANEL.pages.login_page import LoginPage
+from SWING_ADMIN_PANEL.pages.dashboard_page import DashboardPage
+from SWING_ADMIN_PANEL.pages.sidemenu_page import SidemenuPage
+from SWING_ADMIN_PANEL.pages.marketing.side_menu_marketing_page import SideMenuMarketingPage
+from SWING_ADMIN_PANEL.pages.marketing.promo_code_list_page import PromoCodeListPage
+from SWING_ADMIN_PANEL.pages.marketing.create_a_promo_code_page import CreateAPromoCodePage
 
 import pytest
 

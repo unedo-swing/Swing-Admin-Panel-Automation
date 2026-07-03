@@ -3,12 +3,12 @@ import os
 import subprocess
 from datetime import datetime
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from config import BASE_URL, BROWSER_SLOW_MO, SCREENSHOTS_DIR, REPORT_DIR, BROWSER_HEADLESS
-from helpers.pdf_report_helper import PDFReportHelper
+from SWING_ADMIN_PANEL.config import BASE_URL, BROWSER_SLOW_MO, SCREENSHOTS_DIR, REPORT_DIR, BROWSER_HEADLESS
+from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
 
 
 # ── Prevent macOS sleep while tests are running ────────────────────────────────
