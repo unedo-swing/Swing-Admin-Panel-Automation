@@ -38,6 +38,14 @@ class BasePage:
         self.page.locator(selector).first.wait_for(state="visible", timeout=timeout)
         return self.page.locator(selector).first.inner_text()
 
+    # ── Count ──────────────────────────────────────────────────────────────────
+
+    def count(self, selector: str) -> int:
+        """Return how many elements match the locator (0 if none)."""
+        n = self.page.locator(selector).count()
+        print(f"  [COUNT] {selector}  →  {n}")
+        return n
+
     # ── Wait ───────────────────────────────────────────────────────────────────
 
     def wait_visible(self, selector: str, timeout: int = TIMEOUT):
@@ -154,3 +162,6 @@ class BasePage:
         path = self.screenshot(name)
         PDFReportHelper.get_instance().add_step(name, path, status)
         return path
+    
+    def delay(self, time_delay = 3):
+        time.sleep(time_delay)

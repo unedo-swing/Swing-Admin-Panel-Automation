@@ -1,8 +1,8 @@
-from SWING_ADMIN_PANEL.helpers.excel_helper import ExcelHelper
-from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
-from SWING_ADMIN_PANEL.config import EXCEL_FILE, ADMIN_EMAIL, ADMIN_PASSWORD
-from SWING_ADMIN_PANEL.pages.login_page import LoginPage
-from SWING_ADMIN_PANEL.pages.dashboard_page import DashboardPage
+from helpers.excel_helper import ExcelHelper
+from helpers.pdf_report_helper import PDFReportHelper
+from config import EXCEL_FILE, ADMIN_EMAIL, ADMIN_PASSWORD
+from pages.web.login.login_page import LoginPage
+from pages.web.dashboard.dashboard_page import DashboardPage
 
 SHEET = "HOMEPAGE"
 

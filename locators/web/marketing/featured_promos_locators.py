@@ -12,7 +12,7 @@ class FeaturedPromosLocators:
     # Row title by promo name (verify visible)
     featured_promos_row_title_by_name = "//p[text()='%s']"
     featured_promos_row_expiry_by_name = "//p[text()='%s']/following-sibling::p"
-    featured_promos_delete_btn_by_name = "//p[text()='%s']/ancestor::div[contains(@class,'mb-5 mt-2')]//div[contains(@class,'cursor-pointer')][.//svg]"
+    featured_promos_delete_btn_by_name = "//p[text()='%s']/parent::div/following-sibling::div//*[local-name() = 'svg']"
     featured_promos_drag_handle_by_name = "//p[text()='%s']/ancestor::div[contains(@class,'cursor-grab')]//div[contains(@class,'w-7')]"
     featured_promos_row_by_name = "//p[text()='%s']/ancestor::div[contains(@class,'cursor-grab')]"
     featured_promos_add_btn = "//p[text()='Add a promo']"

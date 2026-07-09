@@ -1,4 +1,4 @@
-from flows.base_flow import BaseFlow
+from flows.web.base_flow import BaseFlow
 from pages.ios.featured_promos_ios_page import FeaturedPromosIOSPage
 
 

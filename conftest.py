@@ -11,7 +11,7 @@ from config import (
     APPIUM_SERVER_URL, IOS_BUNDLE_ID, IOS_UDID, IOS_DEVICE_NAME, IOS_PLATFORM_VERSION,
 )
 from helpers.pdf_report_helper import PDFReportHelper
-from flows.base_flow import BaseFlow
+from flows.web.base_flow import BaseFlow
 
 
 # ── Prevent macOS sleep while tests are running ────────────────────────────────

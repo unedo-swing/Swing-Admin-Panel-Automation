@@ -1,6 +1,6 @@
 from pages.web.login.login_page import LoginPage
 from pages.web.dashboard.dashboard_page import DashboardPage
-from flows.base_flow import BaseFlow
+from flows.web.base_flow import BaseFlow
 from config import *
 
 class LoginFlow(BaseFlow):

@@ -3,13 +3,13 @@ import os
 from datetime import datetime
 
 import pytest
-from SWING_ADMIN_PANEL.helpers.excel_helper import ExcelHelper
-from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
-from SWING_ADMIN_PANEL.config import EXCEL_FILE, BULK_INJECT_DATA, ADMIN_EMAIL, ADMIN_PASSWORD, ROOT
-from SWING_ADMIN_PANEL.pages.login_page import LoginPage
-from SWING_ADMIN_PANEL.pages.dashboard_page import DashboardPage
-from SWING_ADMIN_PANEL.pages.sidemenu_page import SidemenuPage
-from SWING_ADMIN_PANEL.pages.swing_pass_page import SwingPassPage
+from helpers.excel_helper import ExcelHelper
+from helpers.pdf_report_helper import PDFReportHelper
+from config import EXCEL_FILE, BULK_INJECT_DATA, ADMIN_EMAIL, ADMIN_PASSWORD, ROOT
+from pages.web.login.login_page import LoginPage
+from pages.web.dashboard.dashboard_page import DashboardPage
+from pages.web.dashboard.sidemenu_page import SidemenuPage
+from pages.web.swing_pass.swing_pass_page import SwingPassPage
 
 SHEET      = "SWING_PASS"
 BATCH_SIZE_FIRST = 0  # change this to run more or fewer rows

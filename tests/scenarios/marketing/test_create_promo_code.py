@@ -2,13 +2,14 @@ import pytest
 
 from helpers.excel_helper import ExcelHelper
 from config import PROMO_CODE_EXCEL_FILE
-from flows.marketing.promo_code_flow import PromoCodeFlow
-from flows.login.login_flow import LoginFlow
-from flows.dashboard.dashboard_flow import DashboardFlow
+from flows.web.marketing.promo_code_flow import PromoCodeFlow
+from flows.web.login.login_flow import LoginFlow
+from flows.web.dashboard.dashboard_flow import DashboardFlow
 
 TC_SHEET         = "TEST_CASE"
 GOLF_SHEET       = "GOLF_COURSE"
 TOURNAMENT_SHEET = "TOURNAMENT"
+BXGY_SHEET       = "BXGY_CONDITION"
 
 
 
@@ -54,11 +55,15 @@ class TestCreatePromoCode:
         for row in rows:
             counter = 0
             TC_ID = row["TC_ID"]
+            conditions = None
             promo_code_flow.init_pdf(row["TC_ID"], row["TC_NAME"])
             login_flow.login_admin_panel()
             promo_code_flow.open_create_promo_code_page()
             promo_code_flow.fill_promo_information(row)
-            promo_code_flow.fill_amount(row)
+            if row["AMOUNT_TYPE"] == "Buy x":
+                conditions = ExcelHelper(PROMO_CODE_EXCEL_FILE).get_all_rows(BXGY_SHEET)
+                print(conditions)
+            promo_code_flow.fill_amount(row, conditions)
             promo_code_flow.fill_limit(row)
             if row["PROMO_TYPE"] == "Tournament":
                 rows_eligility = ExcelHelper(PROMO_CODE_EXCEL_FILE).get_all_rows(TOURNAMENT_SHEET)

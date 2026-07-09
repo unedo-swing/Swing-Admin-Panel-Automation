@@ -193,8 +193,8 @@ class CreateAPromoCodeLocators:
     create_promo_bxgy_conditions_title = "//h3[normalize-space() = 'BXGY Conditions']"
     create_promo_add_another_bxgy_condition_button = "//button[text() = '+ Add another BXGY condition']"
     create_promo_bxgy_if_buy_input_index = "(//span[normalize-space() = 'If buy']/following-sibling::div[1]//input)[%s]"
-    create_promo_bxgy_then_get_input_index = "(//span[normalize-space() = 'Then get']/following-sibling::div[1]//input)[%s]"
-    create_promo_bxgy_limit_at_input_index = "(//span[normalize-space() = 'Limit at']/following-sibling::div[1]//input)[%s]"
+    create_promo_bxgy_then_get_input_index = "(//span[normalize-space() = 'then get']/following-sibling::div[1]//input)[%s]"
+    create_promo_bxgy_limit_at_input_index = "(//span[normalize-space() = 'limit at']/following-sibling::div[1]//input)[%s]"
     create_promo_bxgy_delete_button = "(//h3[normalize-space() = 'BXGY Conditions']/following-sibling::div//button)[%s]"
     
     

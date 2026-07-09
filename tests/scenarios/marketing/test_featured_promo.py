@@ -2,9 +2,9 @@ import pytest
 
 from helpers.excel_helper import ExcelHelper
 from config import PROMO_CODE_EXCEL_FILE
-from flows.marketing.featured_promo_flow import FeaturedPromoFlow
-from flows.login.login_flow import LoginFlow
-from flows.dashboard.dashboard_flow import DashboardFlow
+from flows.web.marketing.featured_promo_flow import FeaturedPromoFlow
+from flows.web.login.login_flow import LoginFlow
+from flows.web.dashboard.dashboard_flow import DashboardFlow
 
 TC_SHEET = "FEATURED_PROMO"
 

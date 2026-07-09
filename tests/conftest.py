@@ -8,12 +8,12 @@ from pages.web.marketing.promo_code_list_page import PromoCodeListPage
 from pages.web.marketing.featured_promos_page import FeaturedPromosPage
 
 
-from flows.marketing.promo_code_flow import PromoCodeFlow
-from flows.login.login_flow import LoginFlow
-from flows.dashboard.dashboard_flow import DashboardFlow
-from flows.marketing.featured_promo_flow import FeaturedPromoFlow
-from pages.ios.featured_promos_ios_page import FeaturedPromosIOSPage
-from flows.ios.featured_promo_ios_flow import FeaturedPromoIOSFlow
+from flows.web.marketing.promo_code_flow import PromoCodeFlow
+from flows.web.login.login_flow import LoginFlow
+from flows.web.dashboard.dashboard_flow import DashboardFlow
+from flows.web.marketing.featured_promo_flow import FeaturedPromoFlow
+# from pages.ios.featured_promos_ios_page import FeaturedPromosIOSPage
+# from flows.ios.featured_promo_ios_flow import FeaturedPromoIOSFlow
 
 
 # ── Skip reporting ────────────────────────────────────────────────────────────
@@ -38,7 +38,6 @@ def dashboard_flow(page) -> DashboardFlow:
 @pytest.fixture
 def promo_code_flow(page) -> PromoCodeFlow:
     return PromoCodeFlow(
-        LoginPage(page),
         DashboardPage(page),
         SidemenuPage(page),
         SideMenuMarketingPage(page),
@@ -59,6 +58,6 @@ def featured_promo_flow(page) -> FeaturedPromoFlow:
 # ── iOS cross-check flow (Appium) ───────────────────────────────────────────────
 # Requests `ios_driver` (root conftest), so only cross-check tests spin up Appium.
 
-@pytest.fixture
-def featured_promo_ios_flow(ios_driver) -> FeaturedPromoIOSFlow:
-    return FeaturedPromoIOSFlow(FeaturedPromosIOSPage(ios_driver))
+# @pytest.fixture
+# def featured_promo_ios_flow(ios_driver) -> FeaturedPromoIOSFlow:
+#     return FeaturedPromoIOSFlow(FeaturedPromosIOSPage(ios_driver))

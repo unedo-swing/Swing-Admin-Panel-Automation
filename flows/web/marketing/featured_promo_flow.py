@@ -3,7 +3,7 @@ from pages.web.dashboard.dashboard_page import DashboardPage
 from pages.web.dashboard.sidemenu_page import SidemenuPage
 from pages.web.marketing.side_menu_marketing_page import SideMenuMarketingPage
 from pages.web.marketing.featured_promos_page import FeaturedPromosPage
-from flows.base_flow import BaseFlow
+from flows.web.base_flow import BaseFlow
 
 class FeaturedPromoFlow(BaseFlow):
     def __init__(
@@ -36,11 +36,26 @@ class FeaturedPromoFlow(BaseFlow):
     
     def set_featured_promo_tournament(self, data):
         self.featured_promo.click_tab(data["PROMO_TYPE"])
-        self.featured_promo.search_promo_in_select(data["TOURNAMENT_NAME"])
+        self.featured_promo.find_promo_code(data["TOURNAMENT_NAME"])
         self.featured_promo.click_tournament_cell(data["GOLF_COURSE"])
         self.featured_promo.click_add_promo()
         self.featured_promo.search_promo_in_select(data["PROMO_NAME"])
         self.featured_promo.verify_row_by_name(data["PROMO_NAME"])
+    
+    def delete_featured_promo_golf_course(self, data):
+        self.featured_promo.click_tab(data["PROMO_TYPE"])
+        self.featured_promo.find_promo_code(data["GOLF_COURSE"])
+        self.featured_promo.click_golf_course_cell(data["GOLF_COURSE"])
+        self.featured_promo.click_delete_promo(data["PROMO_NAME"])
+        self.featured_promo.verify_row_removed(data["PROMO_NAME"])
+    
+    def delete_featured_promo_tournament(self, data):
+        self.featured_promo.click_tab(data["PROMO_TYPE"])
+        self.featured_promo.find_promo_code(data["TOURNAMENT_NAME"])
+        self.featured_promo.click_tournament_cell(data["TOURNAMENT_NAME"])
+        self.featured_promo.click_delete_promo(data["PROMO_NAME"])
+        self.featured_promo.verify_row_removed(data["PROMO_NAME"])
+        
     
     
         

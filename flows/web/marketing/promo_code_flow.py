@@ -3,7 +3,7 @@ from pages.web.dashboard.sidemenu_page import SidemenuPage
 from pages.web.marketing.side_menu_marketing_page import SideMenuMarketingPage
 from pages.web.marketing.promo_code_list_page import PromoCodeListPage
 from pages.web.marketing.create_a_promo_code_page import CreateAPromoCodePage
-from flows.base_flow import BaseFlow
+from flows.web.base_flow import BaseFlow
 
 
 class PromoCodeFlow(BaseFlow):
@@ -32,6 +32,13 @@ class PromoCodeFlow(BaseFlow):
         self.promo_code_list.verify_page_title()
         self.promo_code_list.click_create_new_promo_code()
         self.create_a_promo_code.verify_header_title()
+    
+    def open_promo_code_list_page(self):
+        self.dashboard.click_hamburger_menu()
+        self.sidemenu.click_marketing()
+        self.side_menu.click_promo_code_list()
+        self.promo_code_list.wait_until_loaded()
+        self.promo_code_list.verify_page_title()
 
     # ── Form fillers ───────────────────────────────────────────────────────────
 
@@ -44,15 +51,32 @@ class PromoCodeFlow(BaseFlow):
         self.create_a_promo_code.select_category_option(data["PROMO_CATEGORY"])
         self.create_a_promo_code.fill_description(data["PROMO_DESCRIPTION"])
 
-    def fill_amount(self, data):
+    def fill_amount(self, data, conditions = None):
         amount_type = data["AMOUNT_TYPE"]
         self.create_a_promo_code.select_amount_type(amount_type)
         if "Percentage" in amount_type:
             self.create_a_promo_code.fill_percentage_amount(data["AMOUNT_VALUE"])
         elif "Fix" in amount_type:
             self.create_a_promo_code.fill_fix_value_amount(data["AMOUNT_VALUE"])
+        elif "Buy x" in amount_type:
+            self.create_a_promo_code.select_bxgy_type(data["BXGY_TYPE"])
+            self.create_a_promo_code.fill_bxgy_tag(data["BXGY_TAG"])
+            self.fill_bxgy_condition(conditions)
         else:
             print(f"Amount type not handled: {amount_type}")
+    
+    def fill_bxgy_condition(self, conditions):
+        total_row = len(conditions)
+        counter = 0
+        for condition in conditions :
+            self.create_a_promo_code.fill_bxgy_if_buy(counter + 1, condition["IF_BUY"])
+            self.create_a_promo_code.fill_bxgy_then_get(counter + 1, condition["THEN_GET"])
+            if condition.get("LIMIT_AT"):
+                self.create_a_promo_code.fill_bxgy_limit_at(counter + 1, condition["LIMIT_AT"])
+            if counter >= total_row - 1:   # sudah di condition terakhir
+                break
+            self.create_a_promo_code.click_add_another_bxgy_condition()
+            counter += 1
 
     def fill_limit(self, data):
         if data.get("MIN_PURCHASE"):
@@ -125,6 +149,56 @@ class PromoCodeFlow(BaseFlow):
         if data.get("BOOKING_MIN_DAYS"):
             self.create_a_promo_code.toggle_booking_validity()
             self.create_a_promo_code.fill_booking_validity_days(data["BOOKING_MIN_DAYS"])
+        
+    def duplicate_promo_code_by_row(self, data):
+        self.promo_code_list.search_promo_code(data["BULK_PROMO_CODE"])
+        self.promo_code_list.verify_row_by_code(data["BULK_PROMO_CODE"])
+        self.promo_code_list.click_action_dropdown_code(data["BULK_PROMO_CODE"])
+        self.promo_code_list.click_action_duplicate_code(data["BULK_PROMO_CODE"])
+    
+    def fill_bulk_promo_code_by_row(self, data):
+        self.promo_code_list.fill_bulk_notes(data["BULK_PROMO_NOTES"])
+        self.promo_code_list.fill_bulk_starting_number(data["BULK_PROMO_STARTING_NUMBER"])
+        self.promo_code_list.fill_bulk_ending_number(data["BULK_PROMO_ENDING_NUMBER"])
+        if data["BULK_PROMO_SUFIX_OPTION"] == "Random":
+            self.promo_code_list.select_suffix_random()
+            self.promo_code_list.fill_suffix_length(data["BULK_PROMO_SUFIX_LENGTH"])
+        elif data["BULK_PROMO_SUFIX_OPTION"] == "Predetermined":
+            self.promo_code_list.select_suffix_predetermined()
+            self.promo_code_list.fill_suffix(data["BULK_PROMO_SUFIX"])
+        if data["BULK_KEEP_ORIGINAL_PROMO"] == "0":
+            self.promo_code_list.toggle_keep_original()
+            
+    def duplicate_promo_by_action(self):
+        self.promo_code_list.click_more_actions()
+        self.promo_code_list.click_bulk_create()
+
+    def fill_bulk_promo_code_by_action(self, data):
+        self.promo_code_list.search_original_promo(data["BULK_PROMO_CODE"])
+        self.promo_code_list.fill_bulk_notes(data["BULK_PROMO_NOTES"])
+        self.promo_code_list.fill_bulk_starting_number(data["BULK_PROMO_STARTING_NUMBER"])
+        self.promo_code_list.fill_bulk_ending_number(data["BULK_PROMO_ENDING_NUMBER"])
+        if data["BULK_PROMO_SUFIX_OPTION"] == "Random":
+            self.promo_code_list.select_suffix_random()
+            self.promo_code_list.fill_suffix_length(data["BULK_PROMO_SUFIX_LENGTH"])
+        elif data["BULK_PROMO_SUFIX_OPTION"] == "Predetermined":
+            self.promo_code_list.select_suffix_predetermined()
+            self.promo_code_list.fill_suffix(data["BULK_PROMO_SUFIX"])
+        if data["BULK_KEEP_ORIGINAL_PROMO"] == "0":
+            self.promo_code_list.toggle_keep_original()
+    
+    def duplicate_promo(self, data):
+        self.promo_code_list.click_bulk_confirm_duplicate()
+        self.promo_code_list.close_bulk_history_modal()
+        self.promo_code_list.search_promo_code(data["BULK_PROMO_NAME"])
+        self.promo_code_list.verify_after_duplicate_promo(data["BULK_KEEP_ORIGINAL_PROMO"], data["BULK_PROMO_ENDING_NUMBER"] )
+    
+    
+            
+            
+        
+        
+        
 
     # ── Actions ────────────────────────────────────────────────────────────────
 
@@ -138,9 +212,27 @@ class PromoCodeFlow(BaseFlow):
         self.promo_code_list.search_promo_code(data["PROMO_CODE"])
         self.promo_code_list.verify_row_by_code(data["PROMO_CODE"])
 
-    def delete_promo_code(self, data):
+    def delete_promo_code_by_code(self, data):
         self.promo_code_list.search_promo_code(data["PROMO_CODE"])
         self.promo_code_list.verify_row_by_code(data["PROMO_CODE"])
-        self.promo_code_list.click_action_dropdown(data["PROMO_CODE"])
-        self.promo_code_list.click_action_delete(data["PROMO_CODE"])
+        self.promo_code_list.click_action_dropdown_code(data["PROMO_CODE"])
+        self.promo_code_list.click_action_delete_code(data["PROMO_CODE"])
+        self.promo_code_list.verify_delete_modal()
+        self.promo_code_list.confirm_delete_promo()
+        self.promo_code_list.search_promo_code(data["PROMO_CODE"])
+        self.promo_code_list.verify_no_promo_codes_found()
+    
+    
+    def delete_promo_code_by_name(self, data):
+        self.promo_code_list.search_promo_code(data["PROMO_NAME"])
+        self.promo_code_list.verify_row_by_code(data["PROMO_NAME"])
+        self.promo_code_list.click_action_dropdown_name(data["PROMO_NAME"])
+        self.promo_code_list.click_action_delete_name(data["PROMO_NAME"])
+        self.promo_code_list.verify_delete_modal()
+        self.promo_code_list.confirm_delete_promo()
+        self.promo_code_list.search_promo_code(data["PROMO_NAME"])
+        self.promo_code_list.verify_no_promo_codes_found()
+    
+    
+        
 
