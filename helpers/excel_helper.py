@@ -30,7 +30,7 @@ class ExcelHelper:
         return [r for r in self.get_all_rows(sheet_name)
                 if r.get("TC_ID", "").strip().lower() == tc_id.strip().lower()]
 
-    def get_rows_by_action(self, sheet_name, action):
+    def get_rows_by_action(self, sheet_name, action = "run"):
         return [r for r in self.get_all_rows(sheet_name)
                 if r.get("ACTION", "").strip().lower() == action.strip().lower()]
 

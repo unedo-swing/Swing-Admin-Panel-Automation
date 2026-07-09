@@ -1,14 +1,17 @@
 import sys
 import os
 import subprocess
-from datetime import datetime
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import pytest
 
-from SWING_ADMIN_PANEL.config import BASE_URL, BROWSER_SLOW_MO, SCREENSHOTS_DIR, REPORT_DIR, BROWSER_HEADLESS
-from SWING_ADMIN_PANEL.helpers.pdf_report_helper import PDFReportHelper
+from config import (
+    BASE_URL, BROWSER_SLOW_MO, SCREENSHOTS_DIR, BROWSER_HEADLESS,
+    APPIUM_SERVER_URL, IOS_BUNDLE_ID, IOS_UDID, IOS_DEVICE_NAME, IOS_PLATFORM_VERSION,
+)
+from helpers.pdf_report_helper import PDFReportHelper
+from flows.base_flow import BaseFlow
 
 
 # ── Prevent macOS sleep while tests are running ────────────────────────────────
@@ -55,6 +58,34 @@ def page(context):
     pg.pause()  # browser stays open — close the inspector window when done
 
 
+# ── iOS driver (Appium) — cross-check admin-panel changes in the native app ─────
+# Opt-in: only tests that request `ios_driver` start an Appium session, so the
+# rest of the (web-only) suite never needs Appium installed or a simulator running.
+
+@pytest.fixture
+def ios_driver():
+    # Lazy import: keeps Appium optional for the web-only suite.
+    from appium import webdriver
+    from appium.options.ios import XCUITestOptions
+
+    options = XCUITestOptions()
+    options.set_capability("platformName", "iOS")
+    options.set_capability("automationName", "XCUITest")
+    options.set_capability("bundleId", IOS_BUNDLE_ID)
+    if IOS_UDID:
+        options.set_capability("udid", IOS_UDID)
+    if IOS_DEVICE_NAME:
+        options.set_capability("deviceName", IOS_DEVICE_NAME)
+    if IOS_PLATFORM_VERSION:
+        options.set_capability("platformVersion", IOS_PLATFORM_VERSION)
+
+    driver = webdriver.Remote(APPIUM_SERVER_URL, options=options)
+    try:
+        yield driver
+    finally:
+        driver.quit()
+
+
 # ── Report hook ────────────────────────────────────────────────────────────────
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
@@ -64,29 +95,28 @@ def pytest_runtest_makereport(item, call):
     setattr(item, f"rep_{rep.when}", rep)
 
 
-# ── PDF lifecycle ──────────────────────────────────────────────────────────────
+# ── PDF report (opt-in, not a forced cycle) ─────────────────────────────────────
+# A test/flow opts in by calling BaseFlow.init_pdf(...) to start a report. Here we
+# only render the PDF if such an initial report exists; tests that never init one
+# produce no PDF. The report is reset afterwards so the next test starts clean.
 
 @pytest.fixture(autouse=True)
 def pdf_lifecycle(request):
-    PDFReportHelper.reset()
     yield
+    report = PDFReportHelper.get_instance()
+    has_report = bool(
+        report._tc_id
+        or report._tc_name
+        or any(section["steps"] for section in report._sections)
+    )
+    if not has_report:
+        return
+
     rep    = getattr(request.node, "rep_call", None)
     status = "FAIL" if (rep and rep.failed) else "PASS"
 
-    os.makedirs(REPORT_DIR, exist_ok=True)
-    helper  = PDFReportHelper.get_instance()
-    tc_id   = helper._tc_id
-    tc_name = helper._tc_name
-    raw     = f"{tc_id} - {tc_name}" if (tc_id and tc_name) else (tc_id or tc_name or request.node.name)
-    safe    = "".join(c if c.isalnum() or c in "-_ " else "_" for c in raw).strip()
-    ts      = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output  = os.path.join(REPORT_DIR, f"{safe}_{ts}.pdf")
-    helper.generate(output, overall_status=status)
-
-    if os.path.exists(SCREENSHOTS_DIR):
-        for f in os.listdir(SCREENSHOTS_DIR):
-            if f.endswith(".png"):
-                os.remove(os.path.join(SCREENSHOTS_DIR, f))
+    BaseFlow().generate_pdf(status=status)
+    PDFReportHelper.reset()
 
 
 # ── Screenshot on failure ──────────────────────────────────────────────────────
