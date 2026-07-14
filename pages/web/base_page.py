@@ -1,5 +1,6 @@
 import os
 import time
+from datetime import datetime
 
 from playwright.sync_api import Page, expect
 
@@ -24,7 +25,9 @@ class BasePage:
 
     # ── Fill ───────────────────────────────────────────────────────────────────
 
-    def fill(self, selector: str, text: str, timeout: int = TIMEOUT):
+    def fill(self, selector: str, text, timeout: int = TIMEOUT):
+        # Excel cells come back as int/float/datetime; Playwright.fill needs a str.
+        text = str(text)
         print(f"  [FILL ] {selector}  →  {text!r}")
         el = self.page.locator(selector).first
         el.wait_for(state="visible", timeout=timeout)
@@ -111,6 +114,12 @@ class BasePage:
         else:
             self.page.keyboard.press("Escape")
 
+    def press_tab(self, selector: str = None, timeout: int = TIMEOUT):
+        if selector:
+            self.press_key(selector, "Tab", timeout)
+        else:
+            self.page.keyboard.press("Tab")
+
     # ── Scroll ─────────────────────────────────────────────────────────────────
 
     def scroll_down(self, amount: int = 300):
@@ -165,3 +174,17 @@ class BasePage:
     
     def delay(self, time_delay = 3):
         time.sleep(time_delay)
+        
+    
+    
+    def _to_iso_date(self, value) -> str:
+        if isinstance(value, datetime):
+            return value.strftime("%Y-%m-%d")
+        s = str(value).strip()
+        for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%d/%m/%Y", "%m/%d/%y",
+                    "%Y-%m-%d %H:%M:%S", "%m/%d/%Y %H:%M:%S"):
+            try:
+                return datetime.strptime(s, fmt).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+        return s  # last resort: pass through and let Playwright surface it

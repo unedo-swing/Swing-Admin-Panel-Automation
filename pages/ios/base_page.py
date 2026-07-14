@@ -46,7 +46,7 @@ class BasePage:
                 time.sleep(2)
                 return
             except TimeoutException:
-                self.swipe_up(60,40)
+                self.swipe_up(60,50)
         self._wait(check_timeout).until(EC.visibility_of_element_located(locator))
         time.sleep(1)
 

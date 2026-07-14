@@ -8,7 +8,7 @@ import pytest
 
 from config import (
     BASE_URL, BROWSER_SLOW_MO, SCREENSHOTS_DIR, BROWSER_HEADLESS,
-    APPIUM_SERVER_URL, IOS_BUNDLE_ID, IOS_UDID, IOS_DEVICE_NAME, IOS_PLATFORM_VERSION,
+    APPIUM_SERVER_URL, DESIRED_CAPS,
 )
 from helpers.pdf_report_helper import PDFReportHelper
 from flows.web.base_flow import BaseFlow
@@ -60,7 +60,9 @@ def page(context):
 
 # ── iOS driver (Appium) — cross-check admin-panel changes in the native app ─────
 # Opt-in: only tests that request `ios_driver` start an Appium session, so the
-# rest of the (web-only) suite never needs Appium installed or a simulator running.
+# rest of the (web-only) suite never needs Appium installed or a device running.
+# Drives the real iPhone described by DESIRED_CAPS in config.py — requires that
+# device connected/trusted, an Appium server up, and a signed WebDriverAgent.
 
 @pytest.fixture
 def ios_driver():
@@ -68,17 +70,7 @@ def ios_driver():
     from appium import webdriver
     from appium.options.ios import XCUITestOptions
 
-    options = XCUITestOptions()
-    options.set_capability("platformName", "iOS")
-    options.set_capability("automationName", "XCUITest")
-    options.set_capability("bundleId", IOS_BUNDLE_ID)
-    if IOS_UDID:
-        options.set_capability("udid", IOS_UDID)
-    if IOS_DEVICE_NAME:
-        options.set_capability("deviceName", IOS_DEVICE_NAME)
-    if IOS_PLATFORM_VERSION:
-        options.set_capability("platformVersion", IOS_PLATFORM_VERSION)
-
+    options = XCUITestOptions().load_capabilities(DESIRED_CAPS)
     driver = webdriver.Remote(APPIUM_SERVER_URL, options=options)
     try:
         yield driver

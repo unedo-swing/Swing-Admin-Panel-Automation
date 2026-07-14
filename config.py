@@ -13,16 +13,13 @@ BROWSER_SLOW_MO  = 500
 # ── Reporting ──────────────────────────────────────────────────────────────────
 # Master switch for PDF reports. True  → tests that call init_pdf() produce a PDF.
 #                                 False → no PDF is generated, whatever the test does.
-GENERATE_PDF     = True
+GENERATE_PDF     = False
 
 # ── iOS cross-check (Appium) ───────────────────────────────────────────────────
 # Used only by the native-app cross-check tests (verify in the iOS app what the
-# admin panel changed). Requires a running Appium server + booted simulator.
+# admin panel changed). Requires a running Appium server + a target iOS device
+# (a booted simulator OR a real, connected iPhone).
 APPIUM_SERVER_URL    = "http://127.0.0.1:4723"
-IOS_BUNDLE_ID        = "cloud.getswing.app"   # TODO: real bundle id of the dev build
-IOS_UDID             = ""                       # TODO: `xcrun simctl list devices` → booted udid
-IOS_DEVICE_NAME      = "iPhone 15"             # TODO: match your simulator
-IOS_PLATFORM_VERSION = ""                       # TODO: e.g. "17.5" (blank = let Appium pick)
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 ROOT             = os.path.dirname(os.path.abspath(__file__))
@@ -33,3 +30,22 @@ SCREENSHOTS_DIR  = os.path.join(ROOT, "screenshots")
 REPORT_DIR       = os.path.join(ROOT, "reportPDF")
 LOGO_PATH        = os.path.join(DATA_DIR, "photo", "Swing-icon.png")
 BULK_INJECT_DATA = os.path.join(DATA_DIR, "User_Bulk_Inject.xlsx")
+
+
+# ── iOS Device ─────────────────────────────────────────────────────────────────
+DEVICE_NAME      = "Ignasss"
+UDID             = "00008110-000A4CC80AFBA01E"
+PLATFORM_VERSION = "26.3"
+BUNDLE_ID        = "app.getswing.dev"
+
+DESIRED_CAPS = {
+    "platformName":    "iOS",
+    "automationName":  "XCUITest",
+    "deviceName":      DEVICE_NAME,
+    "udid":            UDID,
+    "platformVersion": PLATFORM_VERSION,
+    "bundleId":        BUNDLE_ID,
+    "noReset":         True,
+    "fullReset":       False,
+}
+
