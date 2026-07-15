@@ -257,6 +257,8 @@ class CreateNewGolfCourseLocators:
     # usage: time_slot_label_by_index % "1"   # -> "0 minutes"
     # usage: time_slot_label_by_index % "2"   # -> "60 minutes"
 
+    time_slot_price_by_label = "//p[normalize-space() = '%s']/parent::div/following-sibling::div//input[@name='amount']"
+
     # Price input for a time slot row, by index (1-based)
     time_slot_price_by_index = "(//input[@name='amount'])[%s]"
     # usage: time_slot_price_by_index % "1"
@@ -287,7 +289,8 @@ class CreateNewGolfCourseLocators:
 
     # Earliest booking time — "Players must book at least" value
     earliest_booking_days_input = "//label[text()='Players must book at least ']/following-sibling::div//input[@type='number']"
-    earliest_booking_unit_toggle = "//p[text()='days before']"
+    earliest_booking_unit_toggle = "//label[text()='Players must book at least ']/following-sibling::div//input[@type='number']/following-sibling::p"
+    earliest_booking_select = "//li[normalize-space() = '%s']"
 
     # Number of bookings limit value
     number_of_bookings_limit_input = "//input[@name='number_of_bay']"
