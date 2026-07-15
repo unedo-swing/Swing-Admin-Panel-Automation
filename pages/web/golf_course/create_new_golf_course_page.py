@@ -385,9 +385,9 @@ class CreateNewGolfCoursePage(BasePage):
         self.step(f"Read Time Slot #{index} Label")
         return label
 
-    def fill_time_slot_price(self, price: str, index: int = 1):
-        self.fill(L.time_slot_price_by_index % index, price)
-        self.step(f"Fill Time Slot #{index} Price: {price}")
+    def fill_time_slot_price(self, time: str,price: str):
+        self.fill(L.time_slot_price_by_index % time, price)
+        self.step(f"Fill Time Slot #{time} Price: {price}")
 
     def delete_time_slot(self, index: int = 1):
         self.click(L.time_slot_delete_btn_by_index % index)
@@ -422,9 +422,10 @@ class CreateNewGolfCoursePage(BasePage):
         self.fill(L.earliest_booking_days_input, days)
         self.step(f"Fill Earliest Booking Days: {days}")
 
-    def toggle_earliest_booking_unit(self):
+    def select_earlist_booking_type(self, earliest_type: str):
         self.click(L.earliest_booking_unit_toggle)
-        self.step("Toggle Earliest Booking Unit")
+        self.click(L.earliest_booking_select % earliest_type)
+        self.step("Select Earliest Booking Unit")
 
     def toggle_bookings_limit(self):
         self.click(L.number_of_bookings_limit_toggle)

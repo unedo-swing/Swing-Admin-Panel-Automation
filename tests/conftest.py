@@ -28,6 +28,9 @@ from flows.ios.driving_range.driving_range_flow import DrivingRangeFlow
 from flows.ios.featured_promos.featured_promos_flow import FeaturedPromosFlow as iosFeaturedPromosFlow
 from flows.ios.tee_time.tee_time_flow import TeeTimeFlow as iosTeeTimeFlow
 
+from helpers.excel_helper import ExcelHelper
+from config import PROMO_CODE_EXCEL_FILE
+
 
 # ── Skip reporting ────────────────────────────────────────────────────────────
 
@@ -75,6 +78,7 @@ def golf_course_flow(page) -> GolfCourseFlow:
         GolfCoursePage(page),
         UnavailabilityListPage(page),
         CreateNewGolfCoursePage(page),
+        ExcelHelper(PROMO_CODE_EXCEL_FILE),
     )
 
 
